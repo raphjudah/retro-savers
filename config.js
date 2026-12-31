@@ -17,6 +17,10 @@ window.RS_CONFIG = {
   // the Tip Jar with a "coming soon" note.
   donateUrl: "",
 
+  // GoatCounter site code (the "code" in code.goatcounter.com). Empty turns
+  // visit and download counting off.
+  goatcounter: "",
+
   // Optional link to the source code, shown in About and the Read Me.
   sourceUrl: "",
 };

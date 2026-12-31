@@ -14,6 +14,18 @@
   const bundleOf = (s) => s.file.replace(/\.zip$/, ".saver");
   const urlOf = (file) => (C.downloadBase ? C.downloadBase.replace(/\/?$/, "/") + encodeURIComponent(file) : "");
 
+  // Visit and download counts (GoatCounter, no cookies). Off while the code is empty.
+  if (C.goatcounter) {
+    const gc = document.createElement("script");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    gc.dataset.goatcounter = `https://${encodeURIComponent(C.goatcounter)}.goatcounter.com/count`;
+    document.head.appendChild(gc);
+  }
+  const track = (path, title) => {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch (e) {}
+  };
+
   // Hide the "Open Anyway" help once builds are notarized.
   if (!C.unsigned) $$("[data-unsigned]").forEach((el) => el.remove());
   if (C.sourceUrl) {
@@ -218,6 +230,7 @@
   let fullRun = null, fullStart = 0, startXY = null;
   function startFull(s, fromIdle) {
     if (fullRun) return;
+    if (!fromIdle) track("preview/" + s.id, "Preview " + s.name);
     full.hidden = false;
     syncPreview();
     toggleStart(false);
@@ -277,7 +290,12 @@
     openWin($("#props"));
     if (dlSaver) startFull(dlSaver);
   });
-  $("#dl-save").addEventListener("click", (e) => { if (!urlOf("x")) e.preventDefault(); });
+  $("#dl-save").addEventListener("click", (e) => {
+    if (!urlOf("x")) { e.preventDefault(); return; }
+    const file = dlSaver ? dlSaver.file : C.allInOne || "Retro-Savers.dmg";
+    track("download/" + file, "Download " + (dlSaver ? dlSaver.name : "all 7"));
+  });
+  $("#tip-go").addEventListener("click", () => { if (C.donateUrl) track("tip-jar", "Tip Jar click"); });
 
   // ---------- tip jar ----------
   function openTip() {
