@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Retro Savers</title>
+<meta name="description" content="Seven classic 90s screensavers, rebuilt for the Mac. Preview them in your browser and download them free.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="desktop">
+  <nav id="icons" aria-label="Desktop"></nav>
+
+  <!-- Display Properties -->
+  <section class="win raised" id="props" role="dialog" aria-labelledby="props-title" data-task="Display Properties" data-icon="display">
+    <div class="titlebar">
+      <span class="ttl" id="props-title">Display Properties</span>
+      <button class="tb-btn" type="button" data-open-readme aria-label="Help">?</button>
+      <button class="tb-btn" type="button" data-close aria-label="Close">&#x2715;</button>
+    </div>
+    <div class="win-body">
+      <div>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" type="button" id="t-bg" aria-controls="tab-bg" aria-selected="false"><span>Background</span></button>
+          <button class="tab" role="tab" type="button" id="t-ss" aria-controls="tab-ss" aria-selected="true"><span>Screen Saver</span></button>
+          <button class="tab" role="tab" type="button" id="t-about" aria-controls="tab-about" aria-selected="false"><span>About</span></button>
+        </div>
+
+        <div class="tabpanel" id="tab-bg" role="tabpanel" aria-labelledby="t-bg" hidden>
+          <div class="monitor"><div class="bezel"><div class="screen desk"></div></div><div class="neck"></div><div class="base"></div></div>
+          <div class="row">Desktop color:</div>
+          <div class="swatches" id="swatches"></div>
+        </div>
+
+        <div class="tabpanel" id="tab-ss" role="tabpanel" aria-labelledby="t-ss">
+          <div class="monitor"><div class="bezel"><div class="screen" id="mini"></div></div><div class="neck"></div><div class="base"></div></div>
+          <fieldset class="group">
+            <legend>Screen Saver</legend>
+            <div class="row">
+              <span class="select-wrap grow"><select class="select grow" id="ss-select" aria-label="Screen saver"></select></span>
+              <button class="btn" type="button" id="ss-settings">Settings...</button>
+              <button class="btn" type="button" id="ss-preview">Preview</button>
+            </div>
+            <div class="row" style="margin-top:9px">
+              <label class="check"><input type="checkbox" id="idle-on"> Start on this page after</label>
+              <input class="num" type="number" id="idle-min" min="1" max="60" value="1" aria-label="Minutes">
+              <span>minutes</span>
+            </div>
+          </fieldset>
+          <fieldset class="group">
+            <legend>Get it for your Mac</legend>
+            <div class="row" style="flex-wrap:nowrap;align-items:flex-start">
+              <span class="small-icon" id="mac-icon"></span>
+              <span class="grow">Free for macOS, on Apple silicon and Intel Macs. Download the one you're previewing, or all seven at once.</span>
+            </div>
+            <div class="row" style="justify-content:flex-end;margin-top:8px">
+              <button class="btn" type="button" id="dl-one">Download</button>
+              <button class="btn" type="button" id="dl-all">Get all 7...</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="tabpanel" id="tab-about" role="tabpanel" aria-labelledby="t-about" hidden>
+          <div class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:12px">
+            <span class="small-icon" id="about-icon"></span>
+            <div style="display:grid;gap:8px">
+              <b style="font-size:13px">Retro Savers</b>
+              <span>Seven classic 90s screensavers, rebuilt from scratch as native macOS screen savers: 3D Maze, 3D Pipes, 3D Flying Objects, Flowerbox, Mystify, Starfield and Aurora.</span>
+              <span>The previews on this page are browser versions written for this site. The downloads are the real Mac versions.</span>
+              <span>Free and non-commercial. A fan project, not affiliated with or endorsed by Microsoft or Apple.</span>
+              <span id="about-source" hidden>Source code: <a id="about-source-link" href="#" target="_blank" rel="noopener"></a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn default" type="button" id="ok">OK</button>
+        <button class="btn" type="button" data-close>Cancel</button>
+        <button class="btn" type="button" id="apply" disabled>Apply</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Read Me (Notepad) -->
+  <section class="win raised" id="readme" role="dialog" aria-labelledby="readme-title" data-task="Read Me.txt - Notepad" data-icon="readme" hidden>
+    <div class="titlebar">
+      <span class="ttl" id="readme-title">Read Me.txt - Notepad</span>
+      <button class="tb-btn" type="button" data-close aria-label="Close">&#x2715;</button>
+    </div>
+    <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>S</u>earch</span><span><u>H</u>elp</span></div>
+    <div class="win-body">
+      <div class="textarea" tabindex="0">
+<h3>RETRO SAVERS</h3><p>Seven classic 90s screensavers, rebuilt for the Mac.</p><p>Double-click a screen saver on the desktop to download it, or open Display Properties to preview them first. Preview runs the saver full screen; move the mouse or press a key to come back.</p>
+<h3>INSTALL</h3><ol><li>Download one saver (.zip) or all of them (Retro-Savers.dmg).</li><li>Open the download. Safari unzips files for you.</li><li>Double-click the .saver file and click Install.</li><li>Choose it in System Settings &gt; Screen Saver.</li></ol>
+<div data-unsigned><h3>"APPLE COULD NOT VERIFY..."</h3><p>These builds aren't notarized by Apple yet, so macOS blocks them the first time. To open one anyway:</p><ol><li>Click Done on the warning.</li><li>Open System Settings &gt; Privacy &amp; Security.</li><li>Scroll down to Security and click Open Anyway next to the saver's name, then enter your password.</li><li>Double-click the saver again and click Install.</li></ol><p>Or remove the download flag in Terminal, then open it:<br><code>xattr -dr com.apple.quarantine ~/Downloads/Starfield.saver</code></p></div>
+<h3>REMOVE</h3><p>Right-click the saver in System Settings &gt; Screen Saver and choose Delete, or delete it from ~/Library/Screen Savers.</p>
+<h3>SUPPORT</h3><p>Retro Savers is free. If you'd like to say thanks, open the Tip Jar on the desktop.</p>
+<h3>ABOUT</h3><p>Written from scratch as native macOS screen savers, Apple silicon and Intel. Free and non-commercial. A fan project, not affiliated with Microsoft or Apple.</p><p id="readme-source" hidden>Source: <a id="readme-source-link" href="#" target="_blank" rel="noopener"></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- File download dialog -->
+  <section class="win raised dialog" id="dl" role="dialog" aria-labelledby="dl-title" aria-modal="true" data-task="File Download" data-icon="dlfloppy" hidden>
+    <div class="titlebar">
+      <span class="ttl" id="dl-title">File Download</span>
+      <button class="tb-btn" type="button" data-close aria-label="Close">&#x2715;</button>
+    </div>
+    <div class="win-body">
+      <div class="dl-head">
+        <span id="dl-icon"></span>
+        <div style="display:grid;gap:4px;min-width:0">
+          <span>You have chosen to download:</span>
+          <span class="dl-file" id="dl-file"></span>
+          <span id="dl-blurb"></span>
+        </div>
+      </div>
+      <fieldset class="group">
+        <legend>How to install</legend>
+        <ol class="steps" id="dl-steps"></ol>
+      </fieldset>
+      <div class="unsigned-help" data-unsigned>
+        <b>If macOS says Apple could not verify it</b>
+        <span>These builds aren't notarized by Apple yet. Click Done, open System Settings &gt; Privacy &amp; Security, scroll to Security and click Open Anyway. Then open the saver again.</span>
+        <span>Or in Terminal: <code id="dl-xattr"></code></span>
+      </div>
+      <div class="pending" id="dl-pending" hidden>Downloads are coming soon. The files aren't published yet.</div>
+      <div>Free to download. Enjoying it? <a href="#" data-open-tip>Leave a tip</a>.</div>
+      <div class="foot">
+        <button class="btn" type="button" id="dl-preview">Preview</button>
+        <a class="btn default" id="dl-save" href="#">Save</a>
+        <button class="btn" type="button" data-close>Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tip jar -->
+  <section class="win raised dialog" id="tip" role="dialog" aria-labelledby="tip-title" aria-modal="true" data-task="Tip Jar" data-icon="tipjar" hidden>
+    <div class="titlebar">
+      <span class="ttl" id="tip-title">Tip Jar</span>
+      <button class="tb-btn" type="button" data-close aria-label="Close">&#x2715;</button>
+    </div>
+    <div class="win-body">
+      <div class="dl-head"><span id="tip-icon"></span><div style="display:grid;gap:6px">
+        <b>Support Retro Savers</b>
+        <span>Retro Savers is free and always will be. If these brought back some good memories, a small tip helps cover the Apple developer fee and keeps more classics coming.</span>
+        <span class="pending" id="tip-pending" hidden>The donation link is coming soon.</span>
+      </div></div>
+      <div class="foot">
+        <a class="btn default" id="tip-go" href="#" target="_blank" rel="noopener">Leave a tip...</a>
+        <button class="btn" type="button" data-close>Close</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Saver settings (info) -->
+  <section class="win raised dialog" id="setup" role="dialog" aria-labelledby="setup-title" aria-modal="true" data-task="Setup" data-icon="info" hidden>
+    <div class="titlebar">
+      <span class="ttl" id="setup-title">Setup</span>
+      <button class="tb-btn" type="button" data-close aria-label="Close">&#x2715;</button>
+    </div>
+    <div class="win-body">
+      <div class="dl-head"><span id="setup-icon"></span><div style="display:grid;gap:6px"><b id="setup-name"></b><span id="setup-blurb"></span><span>Once it's installed, choose it in System Settings &gt; Screen Saver on your Mac. Savers with options show an Options button there.</span></div></div>
+      <div class="foot"><button class="btn default" type="button" data-close>OK</button></div>
+    </div>
+  </section>
+</main>
+
+<div id="startmenu" class="raised" role="menu" hidden>
+  <div class="sm-banner"><span><b>Retro</b>Savers</span></div>
+  <div class="sm-items" id="sm-items"></div>
+</div>
+
+<footer id="taskbar">
+  <button class="btn" type="button" id="start" aria-haspopup="menu" aria-expanded="false"><span id="start-icon"></span>Start</button>
+  <div class="sep"></div>
+  <div id="tasks"></div>
+  <div id="tray"><span id="tray-icon"></span><span id="clock"></span></div>
+</footer>
+
+<div id="fullsaver" hidden><div class="hint" id="full-hint">Move the mouse or press any key to return</div></div>
+
+<script src="config.js"></script>
+<script src="icons.js"></script>
+<script src="savers/core.js"></script>
+<script src="savers/assets.js"></script>
+<script src="savers/gl1.js"></script>
+<script src="savers/maze.js"></script>
+<script src="savers/pipes.js"></script>
+<script src="savers/flyingobjects.js"></script>
+<script src="savers/flowerbox.js"></script>
+<script src="savers/mystify.js"></script>
+<script src="savers/starfield.js"></script>
+<script src="savers/aurora.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
