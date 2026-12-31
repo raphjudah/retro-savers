@@ -256,8 +256,8 @@
     $("#dl-file").textContent = s ? `${s.name} (${file})` : `${what} (${file})`;
     $("#dl-blurb").textContent = s ? s.blurb : "3D Maze, 3D Pipes, 3D Flying Objects, Flowerbox, Mystify, Starfield and Aurora in one disk image.";
     const steps = s
-      ? [`Open ${file} from your Downloads. Safari may have unzipped it already.`, `Double-click ${bundleOf(s)} and click Install.`, `Choose ${s.name} in System Settings > Screen Saver.`]
-      : [`Open ${file} from your Downloads.`, "Double-click each saver you want and click Install.", "Choose one in System Settings > Screen Saver."];
+      ? [`Find ${file} in your Downloads folder and double-click it to unzip it. (Some browsers unzip it for you.)`, `Double-click ${bundleOf(s)} and click Install.`, `Choose ${s.name} in System Settings > Screen Saver.`]
+      : [`Find ${file} in your Downloads folder and double-click it to open it.`, "Double-click each saver you want and click Install.", "Choose one in System Settings > Screen Saver."];
     $("#dl-steps").innerHTML = steps.map((t) => `<li>${t}</li>`).join("");
     const x = $("#dl-xattr");
     if (x) x.textContent = `xattr -dr com.apple.quarantine ~/Downloads/${s ? bundleOf(s) : file}`;
