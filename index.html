@@ -94,7 +94,7 @@
 <h3>INSTALL</h3><ol><li>Download one saver (.zip) or all of them (Retro-Savers.dmg).</li><li>Find it in your Downloads folder. If it's a .zip, double-click it to unzip it. If it's the .dmg, double-click it to open it.</li><li>Double-click the .saver file and click Install.</li><li>Choose it in System Settings &gt; Screen Saver.</li></ol>
 <div data-unsigned><h3>"APPLE COULD NOT VERIFY..."</h3><p>These builds aren't notarized by Apple yet, so macOS blocks them the first time. To open one anyway:</p><ol><li>Click Done on the warning.</li><li>Open System Settings &gt; Privacy &amp; Security.</li><li>Scroll down to Security and click Open Anyway next to the saver's name, then enter your password.</li><li>Double-click the saver again and click Install.</li></ol><p>Or remove the download flag in Terminal, then open it:<br><code>xattr -dr com.apple.quarantine ~/Downloads/Starfield.saver</code></p></div>
 <h3>REMOVE</h3><p>Right-click the saver in System Settings &gt; Screen Saver and choose Delete, or delete it from ~/Library/Screen Savers.</p>
-<h3>SUPPORT</h3><p>Retro Savers is free. If you'd like to say thanks, open the Tip Jar on the desktop.</p>
+<div data-tip><h3>SUPPORT</h3><p>Retro Savers is free. If you'd like to say thanks, open the Tip Jar on the desktop.</p></div>
 <h3>ABOUT</h3><p>Written from scratch as native macOS screen savers, Apple silicon and Intel. Free and non-commercial. A fan project, not affiliated with Microsoft or Apple.</p><p id="readme-source" hidden>Source: <a id="readme-source-link" href="#" target="_blank" rel="noopener"></a></p>
       </div>
     </div>
@@ -125,7 +125,7 @@
         <span>Or in Terminal: <code id="dl-xattr"></code></span>
       </div>
       <div class="pending" id="dl-pending" hidden>Downloads are coming soon. The files aren't published yet.</div>
-      <div>Free to download. Enjoying it? <a href="#" data-open-tip>Leave a tip</a>.</div>
+      <div data-tip>Free to download. Enjoying it? <a href="#" data-open-tip>Leave a tip</a>.</div>
       <div class="foot">
         <button class="btn" type="button" id="dl-preview">Preview</button>
         <a class="btn default" id="dl-save" href="#">Save</a>

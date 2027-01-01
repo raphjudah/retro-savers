@@ -13,8 +13,8 @@ window.RS_CONFIG = {
   // Set to false once the builds are signed and notarized by Apple.
   unsigned: false,
 
-  // Donation page (Ko-fi, GitHub Sponsors, Buy Me a Coffee...). Empty shows
-  // the Tip Jar with a "coming soon" note.
+  // Donation page (Ko-fi, GitHub Sponsors, Buy Me a Coffee...). Empty hides
+  // the Tip Jar everywhere.
   donateUrl: "",
 
   // GoatCounter site code (the "code" in code.goatcounter.com). Empty turns

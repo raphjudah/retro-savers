@@ -28,6 +28,8 @@
 
   // Hide the "Open Anyway" help once builds are notarized.
   if (!C.unsigned) $$("[data-unsigned]").forEach((el) => el.remove());
+  // No donation link: hide every mention of the Tip Jar.
+  if (!C.donateUrl) $$("[data-tip]").forEach((el) => el.remove());
   if (C.sourceUrl) {
     for (const id of ["about-source", "readme-source"]) {
       $("#" + id).hidden = false;
@@ -112,7 +114,7 @@
     { label: "Display Properties", icon: I.display, open: () => { selectTab("t-ss"); openWin($("#props")); } },
     { label: "Read Me", icon: I.readme, open: () => openWin($("#readme")) },
     { label: "All 7 Savers", icon: I.box, open: () => openDownload(null) },
-    { label: "Tip Jar", icon: I.tipjar, open: () => openTip() },
+    ...(C.donateUrl ? [{ label: "Tip Jar", icon: I.tipjar, open: () => openTip() }] : []),
     ...savers.map((s) => ({ label: s.name, icon: I[s.id], open: () => openDownload(s) })),
   ];
   const iconsEl = $("#icons");
@@ -323,7 +325,7 @@
   addItem(I.display, "Display Properties", () => { selectTab("t-ss"); openWin($("#props")); });
   addItem(I.box, "Download all 7", () => openDownload(null));
   addItem(I.readme, "Read Me", () => openWin($("#readme")));
-  addItem(I.tipjar, "Tip Jar", () => openTip());
+  if (C.donateUrl) addItem(I.tipjar, "Tip Jar", () => openTip());
   function toggleStart(on) {
     on = on == null ? sm.hidden : on;
     sm.hidden = !on;
@@ -342,4 +344,22 @@
   // ---------- go ----------
   selectTab("t-ss");
   openWin($("#props"));
+  // On a large screen, open Display Properties in the middle of the free desktop,
+  // to the right of the icons, until someone drags it.
+  const props = $("#props");
+  let propsMoved = false;
+  props.querySelector(".titlebar").addEventListener("pointerdown", () => { propsMoved = true; });
+  const placeProps = () => {
+    if (propsMoved || matchMedia("(max-width: 720px), (max-height: 520px)").matches) return;
+    const desk = $("#desktop").getBoundingClientRect();
+    const icons = $("#icons").getBoundingClientRect();
+    const r = props.getBoundingClientRect();
+    const minX = icons.right - desk.left + 24;
+    const x = Math.max(minX, Math.round((desk.width - r.width) / 2));
+    const y = Math.max(8, Math.round((desk.height - r.height) / 2));
+    props.style.left = Math.min(x, Math.max(minX, desk.width - r.width - 8)) + "px";
+    props.style.top = y + "px";
+  };
+  placeProps();
+  addEventListener("resize", placeProps);
 })();
